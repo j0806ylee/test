@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages 링크 동작 테스트</title>
+  <style>
+    :root {
+      --bg-color: #0d1117;
+      --card-bg: #161b22;
+      --border-color: #30363d;
+      --text-main: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --success: #3fb950;
+      --warning: #d29922;
+      --danger: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+    }
+
+    header {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.3);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 12px;
+      background: #090d13;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #21262d;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-value {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .test-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #090d13;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .link-item:hover {
+      border-color: var(--accent);
+      background: #121822;
+      transform: translateY(-1px);
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title {
+      font-weight: 600;
+      color: #f0f6fc;
+      font-size: 0.95rem;
+    }
+
+    .link-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .link-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .link-badge.relative {
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+    }
+
+    .link-badge.anchor {
+      background: rgba(210, 153, 34, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(210, 153, 34, 0.3);
+    }
+
+    .link-badge.external {
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.3);
+    }
+
+    .tip-box {
+      background: rgba(210, 153, 34, 0.1);
+      border-left: 4px solid var(--warning);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      margin-top: 16px;
+      color: #e3b341;
+    }
+
+    .tip-box strong {
+      color: #f0f6fc;
+    }
+
+    .section-anchor-target {
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #0d1117;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge">GitHub Pages Diagnostics</div>
+      <h1>GitHub Pages 링크 동작 테스트</h1>
+      <p class="subtitle">배포된 환경에서 상대 경로, 앵커 링크 및 외부 링크가 올바르게 작동하는지 확인합니다.</p>
+    </header>
+
+    <!-- 현재 페이지 진단 정보 -->
+    <div class="card">
+      <div class="card-title">
+        <span>📍 현재 브라우저 URL 정보</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-row">
+          <span class="info-label">Full URL</span>
+          <span class="info-value" id="val-href">로딩 중...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Origin (Domain)</span>
+          <span class="info-value" id="val-origin">로딩 중...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Pathname (경로)</span>
+          <span class="info-value" id="val-path">로딩 중...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Protocol</span>
+          <span class="info-value" id="val-protocol">로딩 중...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 링크 테스트 모음 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🔗 링크 동작 테스트</span>
+      </div>
+      <div class="test-links">
+        <!-- 상대 경로 링크 -->
+        <a href="./subpage.html" class="link-item">
+          <div class="link-info">
+            <span class="link-title">1. 서브페이지 이동 (상대 경로: <code>./subpage.html</code>)</span>
+            <span class="link-desc">GitHub Pages의 하위 레포지토리 경로에서도 안전하게 동작하는 권장 방식입니다.</span>
+          </div>
+          <span class="link-badge relative">권장 상대경로</span>
+        </a>
+
+        <!-- 앵커 링크 -->
+        <a href="#section-guide" class="link-item">
+          <div class="link-info">
+            <span class="link-title">2. 페이지 내부 스크롤 (앵커: <code>#section-guide</code>)</span>
+            <span class="link-desc">현재 페이지 내 특정 섹션으로 부드럽게 스크롤 이동합니다.</span>
+          </div>
+          <span class="link-badge anchor">앵커 이동</span>
+        </a>
+
+        <!-- 외부 링크 -->
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-item">
+          <div class="link-info">
+            <span class="link-title">3. 외부 링크 열기 (새 탭: <code>https://github.com</code>)</span>
+            <span class="link-desc">외부 웹사이트로 새 창(_blank)을 띄워 이동합니다.</span>
+          </div>
+          <span class="link-badge external">새 창 열기</span>
+        </a>
+      </div>
+
+      <div class="tip-box">
+        💡 <strong>GitHub Pages 링크 팁:</strong><br>
+        <code>username.github.io/my-repo/</code> 형태의 프로젝트 페이지에서는 <code>/subpage.html</code>(루트 절대경로)을 사용하면 <code>username.github.io/subpage.html</code>로 이동하여 <strong>404 에러</strong>가 발생합니다.<br>
+        반드시 <strong><code>./subpage.html</code></strong> 또는 <strong><code>subpage.html</code></strong> 같은 <strong>상대 경로</strong>를 사용해야 안전합니다.
+      </div>
+    </div>
+
+    <!-- 앵커 타겟 섹션 -->
+    <div class="card section-anchor-target" id="section-guide">
+      <div class="card-title">
+        <span>📖 GitHub Pages 배포 확인 가이드 (앵커 타겟)</span>
+      </div>
+      <p style="margin-bottom: 12px; font-size: 0.92rem; color: var(--text-main);">
+        앵커 링크가 성공적으로 동작하여 이 위치로 스크롤되었습니다!
+      </p>
+      <ol style="margin-left: 20px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;">
+        <li>GitHub에 새 리포지토리를 생성합니다. (예: <code>pages-test</code>)</li>
+        <li>이 폴더의 파일들을 커밋 및 푸시합니다.</li>
+        <li>GitHub 리포지토리의 <strong>Settings &gt; Pages</strong>로 이동합니다.</li>
+        <li><strong>Build and deployment &gt; Source</strong>를 <code>Deploy from a branch</code>로 지정하고 <code>main</code> 브랜치를 선택합니다.</li>
+        <li>1~2분 후 생성되는 URL(예: <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>)에 접속하여 위 링크들을 테스트합니다.</li>
+      </ol>
+      <div style="margin-top: 16px;">
+        <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">맨 위로 이동</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>GitHub Pages Link Verification Test File • Generated by Gemini CLI</p>
+    </footer>
+  </div>
+
+  <script>
+    // 현재 URL 진단 정보 채우기
+    document.getElementById('val-href').textContent = window.location.href;
+    document.getElementById('val-origin').textContent = window.location.origin || (window.location.protocol + '//' + window.location.host);
+    document.getElementById('val-path').textContent = window.location.pathname;
+    document.getElementById('val-protocol').textContent = window.location.protocol;
+  </script>
+</body>
+</html>
